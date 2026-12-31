@@ -1,7 +1,7 @@
 package giu
 
 import (
-	"fmt"
+	"strings"
 
 	"github.com/AllenDang/cimgui-go/imgui"
 )
@@ -17,8 +17,14 @@ func CloseCurrentPopup() {
 	imgui.CloseCurrentPopup()
 }
 
+// popupStateID follows imgui's ID rule: only the part starting at the last "###"
+// identifies a popup, so OpenPopup("###id") opens a popup named "Title###id".
 func popupStateID(name string) ID {
-	return ID(fmt.Sprintf("%s##state", name))
+	if i := strings.LastIndex(name, "###"); i >= 0 {
+		name = name[i:]
+	}
+
+	return ID(name + "##state")
 }
 
 func applyPopupState(name string) {
